@@ -107,7 +107,7 @@ def discord_patrons(members, tiers):
 
 
 def discord_details(members, tiers):
-    """{discord user id: {tier, paid, list, since}} for the same patrons (the owner's private log, 2026-11-02): paid is what Patreon will charge in pence (a discount shows
+    """{discord user id: {tier, paid, list, since}} for the same patrons (the owner's private log, 2026-11-02): paid is the pledge in the campaign's own currency (pence; owner, 2026-11-29: will_pay is in the patron's currency, so a £4 pledge paid in dollars read "£6") (a discount shows
     as less than list, the tier's own price), since the day the pledge began."""
     out = {}
     for i, t in active_tiers(members, tiers).items():
@@ -115,7 +115,7 @@ def discord_details(members, tiers):
         if not m.get("discord_id"):
             continue
         a = m.get("attributes") or {}
-        out[m["discord_id"]] = {"tier": t, "paid": a.get("will_pay_amount_cents"), "list": dict((v, k) for k, v in TIER_CENTS).get(t), "since": (a.get("pledge_relationship_start") or "")[:10]}
+        out[m["discord_id"]] = {"tier": t, "paid": a.get("currently_entitled_amount_cents"), "list": dict((v, k) for k, v in TIER_CENTS).get(t), "since": (a.get("pledge_relationship_start") or "")[:10]}
     return out
 
 
@@ -125,7 +125,7 @@ def pledge_list(members, tiers):
     for i, t in active_tiers(members, tiers).items():
         m = members[i]
         a = m.get("attributes") or {}
-        out.append({"id": str(m.get("id")), "name": a.get("full_name") or "?", "tier": t, "paid": a.get("will_pay_amount_cents"), "discord": m.get("discord_id") or "",
+        out.append({"id": str(m.get("id")), "name": a.get("full_name") or "?", "tier": t, "paid": a.get("currently_entitled_amount_cents"), "discord": m.get("discord_id") or "",
                     "note": clean_name(a.get("note")), "since": (a.get("pledge_relationship_start") or "")[:10]})
     return out
 
