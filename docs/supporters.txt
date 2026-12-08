@@ -29,7 +29,5 @@
 2	Wickedvillan
 2	ZerahVon
 1	HuckleBrry
-1	KurikaKay
 1	Neruco
 1	ProtoKiri
-1	Xardas-CH
