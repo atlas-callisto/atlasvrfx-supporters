@@ -27,7 +27,6 @@
 2	SH1LU
 2	Sophiä Grimròse
 2	Wickedvillan
-2	ZerahVon
 1	HuckleBrry
 1	Neruco
 1	ProtoKiri
