@@ -9,6 +9,5 @@
 3	Blazin_Wolf23
 2	Burzzy
 2	SH1LU
-1	HuckleBrry
 1	ProtoKiri
 # --- end VRChat buyers ---
