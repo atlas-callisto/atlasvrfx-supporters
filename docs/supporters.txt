@@ -24,5 +24,4 @@
 2	PlexyAshworth
 2	SH1LU
 2	Wickedvillan
-1	HuckleBrry
 1	ProtoKiri
